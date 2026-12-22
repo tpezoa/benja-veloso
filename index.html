@@ -134,7 +134,7 @@ footer{padding:30px 0 40px;color:var(--soft)}
 @media(min-width:860px){.conf .in{grid-template-columns:1fr 1fr;gap:56px}}
 </style>
 <section class="conf" id="entrada"><div class="in">
-  <div><h2>Últimas VIP</h2><p>Llena el formulario y tu entrada te llega al correo, con un código por persona. Muéstralo en la puerta.</p></div>
+  <div><h2>Últimas VIP</h2><p>Llena el formulario y tu entrada aparece al tiro en pantalla, con un código por persona. Hazle captura y muéstrala en la puerta. También te llega al correo.</p></div>
   <div>
   <form id="f" novalidate>
     <div><label for="nombre">Tu nombre y apellido</label><input id="nombre" autocomplete="name" maxlength="60" aria-describedby="e1"><small class="err" id="e1" role="alert"></small></div>
@@ -182,7 +182,7 @@ $('f').addEventListener('submit',async ev=>{ev.preventDefault();mal(null,'e3',''
     const d=await q.json();
     if(!d.ok){const t=ERR[d.e]||'No se pudo crear tu entrada. Inténtalo de nuevo.';if(d.e==='correo'){mal('correo','e2',t);$('correo').focus()}else mal(null,'e3',t);return}
     $('rt').textContent=d.entradas.length===1?'Tu entrada está lista':'Tus entradas están listas';
-    $('rp').textContent=d.correo?`${d.entradas.length===1?'La enviamos':'Las enviamos'} a ${correo}. Si no ves el correo en unos minutos, revisa spam.`:'No pudimos enviar el correo. Haz una captura de esta pantalla, el código sirve igual en la puerta.';
+    $('rp').textContent=d.correo?`Haz una captura de pantalla ahora: con ${d.entradas.length===1?'este código':'estos códigos'} entras. También ${d.entradas.length===1?'lo':'los'} enviamos a ${correo}. Si no aparece, revisa spam y marca “No es spam”.`:`Haz una captura de pantalla ahora: con ${d.entradas.length===1?'este código':'estos códigos'} entras. El correo no salió, pero no lo necesitas.`;
     $('rl').replaceChildren(...d.entradas.map(e=>{const l=document.createElement('li'),c=document.createElement('b');l.textContent=e.nombre;c.textContent=e.codigo;l.append(c);return l}));
     $('f').hidden=true;$('res').hidden=false;$('res').focus();$('res').scrollIntoView({block:'center'});
   }catch{mal(null,'e3','No hay conexión con el servidor. Revisa tu señal e inténtalo de nuevo.')}

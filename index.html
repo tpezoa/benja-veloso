@@ -4,10 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cumpleaños de Benja Veloso</title>
-<meta name="description" content="Pool party, fiesta y after. Martes 22 de diciembre desde las 18:00, Quincho Don Tayo, Los Ángeles. Pide tu entrada aquí.">
+<meta name="description" content="Pool party, fiesta y after. Martes 22 de diciembre desde las 18:00, Quincho Don Tayo, Los Ángeles. Últimas VIP.">
 <meta property="og:title" content="Cumpleaños de Benja Veloso">
-<meta property="og:description" content="Martes 22 de diciembre desde las 18:00, Quincho Don Tayo, Los Ángeles. Pide tu entrada aquí.">
-<meta property="og:image" content="https://tpezoa.github.io/benja-veloso/portada.jpg">
+<meta property="og:description" content="Martes 22 de diciembre desde las 18:00, Quincho Don Tayo, Los Ángeles. Últimas VIP.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tpezoa.github.io/benja-veloso/">
+<meta property="og:image" content="https://tpezoa.github.io/benja-veloso/vista.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&display=swap">
 <style>
@@ -30,32 +35,35 @@ p{margin:0}a{color:inherit}
 
 <style>
 .hero{display:grid}
-.hero picture{display:block}
-.hero img{display:block;width:100%;height:auto;-webkit-mask:linear-gradient(#000 88%,transparent);mask:linear-gradient(#000 88%,transparent)}
-.hero .txt{padding:8px 20px 40px}
+.hero img{display:block;width:100%;height:auto}
+.hero .txt{padding:32px 20px 40px}
 .hero h1{font-size:clamp(32px,8vw,52px)}
 .hero .sub{font-size:19px;color:var(--soft);margin-top:10px}
 .cuenta{margin:22px 0 24px}
 .cuenta span{color:var(--soft)}
 .cuenta .big{font-size:clamp(46px,14vw,84px);color:var(--yel);font-variant-numeric:tabular-nums}
 .acc{display:flex;flex-wrap:wrap;gap:12px}.acc .btn{flex:1 1 200px}
+/* En celular el flyer ocupa la primera pantalla: el botón queda fijo abajo hasta llegar al formulario */
+.fija{position:fixed;z-index:3;left:16px;right:16px;bottom:calc(14px + env(safe-area-inset-bottom));box-shadow:0 6px 24px #0009;transition:transform .25s,opacity .25s}
+.fija.no{transform:translateY(90px);opacity:0;pointer-events:none}
 @media(min-width:860px){
- .hero{grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:56px;align-items:center;max-width:1120px;margin:auto;padding:40px 20px}
- .hero img{-webkit-mask:none;mask:none;border-radius:10px}.hero .txt{padding:0}
+ .fija{display:none}
+ .hero{grid-template-columns:minmax(0,500px) minmax(0,1fr);gap:56px;max-width:1120px;margin:auto;padding:40px 20px}
+ .hero img{border-radius:10px}
+ .hero .txt{padding:0;align-self:start;position:sticky;top:40px}
 }
+@media(min-width:860px) and (min-height:860px){.hero .txt{align-self:center;position:static}}
 </style>
 <header class="hero">
-  <picture>
-    <source media="(min-width:860px)" srcset="flyer.jpg">
-    <img src="portada.jpg" width="1200" height="1223" alt="Flyer de la fiesta: FC Benja Veloso, 22 de diciembre, con un joven de lentes oscuros y estetoscopio dorado frente a un marco de neón naranjo.">
-  </picture>
+  <img src="flyer.jpg?v=2" width="1449" height="2576" fetchpriority="high" alt="Flyer: FC Benja Veloso, 22 de diciembre. Barra libre, DJ Énfasis 6.5, DJ Payo e invitado especial. Reggaeton vs guaracha, pool party, fiesta y after desde las 18:00. Quincho Don Tayo, Los Ángeles.">
   <div class="txt">
     <h1>Cumpleaños de Benja Veloso</h1>
     <p class="sub">Pool party, fiesta y after en Los Ángeles.</p>
     <div class="cuenta"><span id="ct">Martes 22 de diciembre</span><p class="big" id="cn">18:00 horas</p></div>
-    <div class="acc"><a class="btn" href="#entrada">Pedir mi entrada</a><a class="btn alt" href="https://www.google.com/maps/search/?api=1&amp;query=Quincho%20Don%20Tayo%20Los%20%C3%81ngeles&amp;query_place_id=ChIJvcbqSQDna5YR1c_kb-VlygA">Cómo llegar</a></div>
+    <div class="acc"><a class="btn" id="arriba" href="#entrada">Últimas VIP</a><a class="btn alt" href="https://www.google.com/maps/search/?api=1&amp;query=Quincho%20Don%20Tayo%20Los%20%C3%81ngeles&amp;query_place_id=ChIJvcbqSQDna5YR1c_kb-VlygA">Cómo llegar</a></div>
   </div>
 </header>
+<a class="btn fija" id="fija" href="#entrada">Últimas VIP</a>
 
 <style>
 .datos{background:var(--yel);color:var(--dark);padding:36px 0}
@@ -126,7 +134,7 @@ footer{padding:30px 0 40px;color:var(--soft)}
 @media(min-width:860px){.conf .in{grid-template-columns:1fr 1fr;gap:56px}}
 </style>
 <section class="conf" id="entrada"><div class="in">
-  <div><h2>Pide tu entrada</h2><p>Llena el formulario y te llega al correo con un código por persona. Muéstralo en la puerta.</p></div>
+  <div><h2>Últimas VIP</h2><p>Llena el formulario y tu entrada te llega al correo, con un código por persona. Muéstralo en la puerta.</p></div>
   <div>
   <form id="f" novalidate>
     <div><label for="nombre">Tu nombre y apellido</label><input id="nombre" autocomplete="name" maxlength="60" aria-describedby="e1"><small class="err" id="e1" role="alert"></small></div>
@@ -139,7 +147,7 @@ footer{padding:30px 0 40px;color:var(--soft)}
   </form>
   <div id="res" hidden tabindex="-1"><h3 id="rt"></h3><p id="rp"></p><ul id="rl"></ul>
     <a class="btn" href="https://chat.whatsapp.com/K9OLF5GS0oN69QpvQC5jIo">Entrar al grupo de WhatsApp</a>
-    <button class="btn alt" type="button" id="otra">Pedir otra entrada</button></div>
+    <button class="btn alt" type="button" id="otra">Sacar otra entrada</button></div>
   </div>
 </div></section>
 <footer><div class="in">Martes 22 de diciembre, desde las 18:00, en el Quincho Don Tayo.</div></footer>
@@ -155,6 +163,9 @@ const tic=()=>{const n=Date.now();
   else if(n<fin){$('ct').textContent='Es ahora';$('cn').textContent='Ya partió'}
   else{$('ct').textContent='Martes 22 de diciembre';$('cn').textContent='Gracias por venir'}};
 tic();setInterval(tic,1000);
+// El botón fijo se esconde cuando ya se ve otro botón o el formulario
+const vis=new Set(),ob=new IntersectionObserver(l=>{for(const e of l)e.isIntersecting?vis.add(e.target):vis.delete(e.target);$('fija').classList.toggle('no',vis.size>0);$('fija').inert=vis.size>0});
+for(const i of['arriba','entrada'])ob.observe($(i));
 // Formulario: envía al servicio y muestra la entrada
 const API=window.BV_API;
 const ERR={correo:'Revisa tu correo, parece incompleto.',nombre:'Falta tu nombre.',grupo:'Son máximo 10 entradas por correo.',cupo:'Ya no quedan entradas.',ocupado:'Hay mucha gente pidiendo entradas. Inténtalo de nuevo en unos segundos.'};
